@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bigdim | Gestor de Pedidos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="font-black text-xl text-emerald-400 flex items-center gap-2">
+        <div class="w-8 h-8 bg-emerald-500 rounded text-slate-950 flex items-center justify-center text-lg">B</div>
+        Bigdim <span class="text-xs bg-slate-800 text-slate-300 font-normal px-2 py-0.5 rounded">Gestor</span>
+      </a>
+      <span class="bg-emerald-500/10 text-emerald-400 text-xs px-2.5 py-1 rounded-full font-medium border border-emerald-500/20 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Loja Aberta
+      </span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button id="btn-simular" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-500/20">
+        <i class="fa-solid fa-plus"></i> Simular Novo Pedido
+      </button>
+      <a href="index.html" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-lg text-xs font-semibold">
+        Sair
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 p-6 max-w-7xl mx-auto w-full">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+        <i class="fa-solid fa-utensils text-emerald-400"></i> Painel de Pedidos
+      </h1>
+      <span id="order-count" class="text-xs text-slate-400 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-800">
+        Total: 0 pedidos
+      </span>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+          <h2 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+            <i class="fa-solid fa-bell"></i> Novos / Pendentes
+          </h2>
+          <span id="badge-pending" class="bg-amber-400/10 text-amber-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </div>
+        <div id="col-pending" class="space-y-4 min-h-[300px]"></div>
+      </div>
+
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+          <h2 class="text-sm font-bold text-blue-400 flex items-center gap-2">
+            <i class="fa-solid fa-fire"></i> Em Preparo
+          </h2>
+          <span id="badge-preparing" class="bg-blue-400/10 text-blue-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </div>
+        <div id="col-preparing" class="space-y-4 min-h-[300px]"></div>
+      </div>
+
+      <div class="bg-slate-900/50 border border-slate-800 rounded-xl p-4">
+        <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-800">
+          <h2 class="text-sm font-bold text-emerald-400 flex items-center gap-2">
+            <i class="fa-solid fa-circle-check"></i> Prontos / Entregues
+          </h2>
+          <span id="badge-completed" class="bg-emerald-400/10 text-emerald-400 text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </div>
+        <div id="col-completed" class="space-y-4 min-h-[300px]"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/gestor.js"></script>
+</body>
+</html>
